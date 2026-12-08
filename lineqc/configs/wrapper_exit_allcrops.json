@@ -1,0 +1,79 @@
+{
+ "name": "wrapper_exit",
+ "note": "Wrapped bars on the blue belt after the flow wrapper. Coordinates are full-resolution pixels. Packages tumble at any angle here, so the turned check is off (90).",
+ "roi": [
+  [
+   985,
+   0
+  ],
+  [
+   1420,
+   0
+  ],
+  [
+   1545,
+   1080
+  ],
+  [
+   955,
+   1080
+  ]
+ ],
+ "count_line": [
+  [
+   960,
+   540
+  ],
+  [
+   1490,
+   540
+  ]
+ ],
+ "process_scale": 0.5,
+ "min_area_px": 15000,
+ "segment": {
+  "background": [
+   {
+    "name": "belt_blue",
+    "h": [
+     97,
+     117
+    ],
+    "s": [
+     90,
+     255
+    ],
+    "v": [
+     0,
+     255
+    ]
+   },
+   {
+    "name": "belt_holes",
+    "h": [
+     0,
+     179
+    ],
+    "s": [
+     0,
+     255
+    ],
+    "v": [
+     0,
+     95
+    ]
+   }
+  ],
+  "close_px": 25,
+  "open_px": 11,
+  "blur_px": 3,
+  "fill_holes": true
+ },
+ "flags": {
+  "long_ratio": 1.45,
+  "short_ratio": 0.7,
+  "angle_tol_deg": 90,
+  "solidity_drop": 0.1,
+  "save_normal_every": 1
+ }
+}

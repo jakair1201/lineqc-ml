@@ -1,0 +1,8 @@
+opencv-contrib-python>=5.0,<5.1
+numpy>=1.26
+pandas>=2.0
+scikit-learn>=1.4
+matplotlib>=3.8
+torch>=2.2
+efficientnet_pytorch==0.7.1
+pytest>=8

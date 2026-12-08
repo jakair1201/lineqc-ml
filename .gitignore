@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+.idea/
+weights/
+*.MOV
+*.mov
+*.mp4
+*.ts
+labeler/index.html

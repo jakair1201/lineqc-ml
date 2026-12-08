@@ -1,0 +1,28 @@
+{
+ "video": "/mnt/user-data/uploads/IMG_0011_2.MOV",
+ "config": "wrapper_exit",
+ "start_time": "2026-11-21T23:13:49-07:00",
+ "duration_s": 293.4,
+ "objects": 354,
+ "bars": 462,
+ "bars_per_minute": 94.5,
+ "flags": {
+  "touching_bars": 65,
+  "pair_review": 39,
+  "ok": 241,
+  "short_or_broken": 6,
+  "odd_shape": 4
+ },
+ "normal_bar_px": {
+  "area": 87210.0,
+  "length": 387.306,
+  "width": 312.786,
+  "solidity": 0.873,
+  "turn_deg": 23.097
+ },
+ "camera_moved_at_s": [],
+ "camera_moved_total_s": 0.0,
+ "travel_direction": -1,
+ "processing_s": 159.1,
+ "processing_fps": 55.2
+}

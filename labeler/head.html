@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Line QC Labeler</title>
+<meta name="claude:search" content="A keyboard-driven image labeling tool for wrapped ice cream bars photographed on a blue conveyor belt. Each crop is shown large and the person sorts it into a class such as single bar, touching bars, stuck together, damaged or not a bar. Progress is tracked and the finished labels can be copied as CSV. Similar to an annotation or data-labeling app.">
+<style>
+/* VOICE: a fast, calm work tool — big image, big keys, no fuss
+   IDEA: an inspection station at the end of the belt: one package under the light, sort it, next
+   PICTURE: the crop itself, large, on a belt-blue ground
+   COLOUR and TYPE: belt blue #0b3fa8 ground, wrapper orange #e8902a accent, white ink; Inter
+   LAYOUT: image left/top, label keys right/below, progress strip along the top */
+:root{color-scheme:light dark;--bg:light-dark(#eef2f8,#0a1226);--panel:light-dark(#fff,#121c36);--ink:light-dark(#0d1530,#eef2ff);--mut:light-dark(#5a6580,#9aa6c4);--blue:#0b3fa8;--or:#e8902a;--line:light-dark(#d5dcea,#26304d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer}button:focus-visible,textarea:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head><body>
+<style>
+header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:16px max(4vw,16px);border-bottom:1px solid var(--line)}
+h1{font-size:22px;margin:0;font-weight:800;letter-spacing:-.01em}
+.prog{flex:1 1 260px;max-width:520px}.bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--or);transition:width .2s}
+.prog p{margin:4px 0 0;font-size:13px;color:var(--mut)}
+main{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;padding:24px max(4vw,16px);max-width:1240px;margin:auto}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}}
+.stage{background:var(--blue);border-radius:14px;display:grid;place-items:center;min-height:360px;padding:16px;position:relative}
+.stage img{max-width:100%;max-height:62vh;border-radius:6px;image-rendering:auto}
+.tag{position:absolute;top:10px;left:12px;color:#fff;font-size:13px;background:#0008;padding:2px 8px;border-radius:6px}
+.done{position:absolute;top:10px;right:12px;color:#111;font-size:13px;background:var(--or);padding:2px 8px;border-radius:6px;font-weight:600}
+.keys{display:grid;gap:8px;align-content:start}
+.k{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;text-align:left;min-height:52px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.k b{display:grid;place-items:center;width:36px;height:36px;border-radius:8px;background:var(--line);font-weight:800}
+.k span small{display:block;color:var(--mut);font-size:13px}
+.k.on{border-color:var(--or);box-shadow:0 0 0 2px var(--or) inset}.k.on b{background:var(--or);color:#111}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.nav button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.out{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 40px}
+.out h2{font-size:18px;margin:8px 0}.out p{color:var(--mut);margin:4px 0 12px}
+.counts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.counts span{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:14px}
+textarea{width:100%;height:120px;font:13px/1.4 ui-monospace,monospace;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:10px}
+.copy{min-height:44px;padding:0 20px;border-radius:10px;border:0;background:var(--or);color:#111;font-weight:700;margin-bottom:10px}
+</style>
+<header><h1>Line QC labeler · wrapper exit</h1>
+<div class="prog"><div class="bar"><i id="pbar"></i></div><p id="ptxt">Loading crops…</p></div></header>
+<main>
+<div class="stage"><span class="tag" id="tag"></span><span class="done" id="done" hidden></span><img id="img" alt="Crop of the object under review"></div>
+<div class="keys" id="keys"></div>
+</main>
+<section class="out">
+<h2>Export</h2>
+<p>When you're done (or want to stop), press Copy and paste the text into the chat. Labels also stay saved in this browser.</p>
+<div class="counts" id="counts"></div>
+<button class="copy" id="copy">Copy labels as CSV</button>
+<textarea id="csv" readonly></textarea>
+</section>

@@ -1,0 +1,81 @@
+{
+ "name": "flight_conveyor",
+ "note": "Bars in the flights on the chain conveyor feeding the wrapper, moving away from the camera. The flight pushers cover the bottom of each bar, so size is judged from the outer outline. Blue gloves over a bar mark it occluded.",
+ "roi": [
+  [
+   1080,
+   80
+  ],
+  [
+   1245,
+   80
+  ],
+  [
+   1295,
+   1080
+  ],
+  [
+   1060,
+   1080
+  ]
+ ],
+ "count_line": [
+  [
+   1060,
+   500
+  ],
+  [
+   1290,
+   500
+  ]
+ ],
+ "process_scale": 0.5,
+ "min_area_px": 3000,
+ "segment": {
+  "include": [
+   {
+    "name": "cookie",
+    "h": [
+     8,
+     25
+    ],
+    "s": [
+     80,
+     255
+    ],
+    "v": [
+     140,
+     255
+    ]
+   }
+  ],
+  "close_px": 15,
+  "open_px": 5,
+  "blur_px": 3,
+  "fill_holes": true,
+  "occluder": [
+   {
+    "name": "blue_glove",
+    "h": [
+     95,
+     118
+    ],
+    "s": [
+     90,
+     255
+    ],
+    "v": [
+     60,
+     255
+    ]
+   }
+  ]
+ },
+ "flags": {
+  "long_ratio": 1.45,
+  "short_ratio": 0.7,
+  "angle_tol_deg": 18,
+  "solidity_drop": 0.07,
+  "shape_from_hull": true
+ }
+}

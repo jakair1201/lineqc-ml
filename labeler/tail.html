@@ -1,0 +1,39 @@
+<script>
+{
+const L=[
+ ["1","single","One bar","a single normal package"],
+ ["2","sep2","Two separate bars","touching or close, but two packages"],
+ ["3","sep3","Three or more separate","a clump of 3+ packages"],
+ ["4","stuck","Stuck together / uncut","two bars still joined by the wrap"],
+ ["5","damaged","Damaged","chomped, crushed, open or broken"],
+ ["6","notbar","Not a bar / other","hand, glove, crumbs, partial at edge"]
+];
+const KEY="lineqc-labels-v1";
+let lab={};try{lab=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+let i=0;
+const $=id=>document.getElementById(id);
+$("keys").innerHTML=L.map(([k,v,t,s])=>`<button class="k" data-v="${v}"><b>${k}</b><span>${t}<small>${s}</small></span></button>`).join("")+
+ `<div class="nav"><button id="back">← Back (B)</button><button id="skip">Skip (S)</button><button id="next">Next unlabeled (N)</button></div>`;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(lab))}catch(e){}}
+function show(){
+ const it=ITEMS[i];$("img").src="data:image/jpeg;base64,"+it.img;
+ $("tag").textContent=`#${it.n} · ${it.t}s · ${i+1}/${ITEMS.length}`;
+ const cur=lab[it.n];$("done").hidden=!cur;$("done").textContent=cur?L.find(x=>x[1]===cur)[2]:"";
+ document.querySelectorAll(".k").forEach(b=>b.classList.toggle("on",b.dataset.v===cur));
+ const n=Object.keys(lab).length;$("pbar").style.width=(100*n/ITEMS.length)+"%";
+ $("ptxt").textContent=`${n} of ${ITEMS.length} labeled · keys 1–6 to label, B back, S skip`;
+ const c={};for(const v of Object.values(lab))c[v]=(c[v]||0)+1;
+ $("counts").innerHTML=L.map(x=>`<span>${x[2]}: ${c[x[1]]||0}</span>`).join("");
+ $("csv").value="n,label\n"+Object.entries(lab).sort((a,b)=>a[0]-b[0]).map(([n,v])=>n+","+v).join("\n");
+}
+function setLab(v){lab[ITEMS[i].n]=v;save();if(i<ITEMS.length-1)i++;show()}
+function nextUn(){for(let j=1;j<=ITEMS.length;j++){const k=(i+j)%ITEMS.length;if(!lab[ITEMS[k].n]){i=k;break}}show()}
+document.querySelectorAll(".k").forEach(b=>b.addEventListener("click",()=>setLab(b.dataset.v)));
+$("back").onclick=()=>{if(i>0)i--;show()};$("skip").onclick=()=>{if(i<ITEMS.length-1)i++;show()};$("next").onclick=nextUn;
+document.addEventListener("keydown",e=>{if(e.target.tagName==="TEXTAREA"||e.metaKey||e.ctrlKey)return;
+ const m=L.find(x=>x[0]===e.key);if(m){setLab(m[1]);return}
+ const k=e.key.toLowerCase();if(k==="b"||e.key==="ArrowLeft"){if(i>0)i--;show()}else if(k==="s"||e.key==="ArrowRight"){if(i<ITEMS.length-1)i++;show()}else if(k==="n")nextUn()});
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("csv").value);$("copy").textContent="Copied ✓"}catch(e){$("csv").select();$("copy").textContent="Select-all done — press ⌘C"}setTimeout(()=>$("copy").textContent="Copy labels as CSV",2000)});
+nextUn();if(!Object.keys(lab).length){i=0;show()}
+}
+</script></body></html>

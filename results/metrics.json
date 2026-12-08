@@ -1,0 +1,146 @@
+{
+ "n_labeled": 354,
+ "class_counts": {
+  "single": 247,
+  "sep2": 89,
+  "stuck": 10,
+  "sep3": 4,
+  "damaged": 3,
+  "notbar": 1
+ },
+ "cv": "GroupKFold(5) over contiguous time blocks",
+ "best_model": "HistGradBoost | geometry",
+ "comparison": [
+  {
+   "model": "Rule-based (OpenCV flags)",
+   "accuracy": 0.9265536723163842,
+   "macro_f1": 0.4290247258070767,
+   "weighted_f1": 0.9206207627939728,
+   "macro_f1_main": 0.6358272293919311,
+   "stuck_recall": 0.0,
+   "stuck_precision": 0.0,
+   "true_bars": 460,
+   "pred_bars": 462,
+   "count_error_pct": 0.43478260869565216,
+   "objects_with_right_bar_count": 0.9689265536723164
+  },
+  {
+   "model": "Dummy (most frequent)",
+   "accuracy": 0.6977401129943502,
+   "macro_f1": 0.13699389905712703,
+   "weighted_f1": 0.5735168316459385,
+   "macro_f1_main": 0.27398779811425406,
+   "stuck_recall": 0.0,
+   "stuck_precision": 0.0,
+   "true_bars": 460,
+   "pred_bars": 354,
+   "count_error_pct": -23.043478260869566,
+   "objects_with_right_bar_count": 0.7062146892655368
+  },
+  {
+   "model": "LogReg | geometry",
+   "accuracy": 0.940677966101695,
+   "macro_f1": 0.5068416475066092,
+   "weighted_f1": 0.9458759572548641,
+   "macro_f1_main": 0.8136832950132183,
+   "stuck_recall": 0.6,
+   "stuck_precision": 0.46153846153846156,
+   "true_bars": 460,
+   "pred_bars": 460,
+   "count_error_pct": 0.0,
+   "objects_with_right_bar_count": 0.96045197740113
+  },
+  {
+   "model": "RandomForest | geometry",
+   "accuracy": 0.9576271186440678,
+   "macro_f1": 0.49316176780965515,
+   "weighted_f1": 0.9473707242864559,
+   "macro_f1_main": 0.7438992931950678,
+   "stuck_recall": 0.2,
+   "stuck_precision": 0.5,
+   "true_bars": 460,
+   "pred_bars": 465,
+   "count_error_pct": 1.0869565217391304,
+   "objects_with_right_bar_count": 0.9745762711864406
+  },
+  {
+   "model": "HistGradBoost | geometry",
+   "accuracy": 0.9576271186440678,
+   "macro_f1": 0.5240808487287362,
+   "weighted_f1": 0.9561289152480368,
+   "macro_f1_main": 0.8814950307908055,
+   "stuck_recall": 0.7,
+   "stuck_precision": 0.7,
+   "true_bars": 460,
+   "pred_bars": 456,
+   "count_error_pct": -0.8695652173913043,
+   "objects_with_right_bar_count": 0.963276836158192
+  },
+  {
+   "model": "SVM-RBF | geometry+colour+HOG",
+   "accuracy": 0.943502824858757,
+   "macro_f1": 0.3179063187456938,
+   "weighted_f1": 0.9196201732894606,
+   "macro_f1_main": 0.6358126374913876,
+   "stuck_recall": 0.0,
+   "stuck_precision": 0.0,
+   "true_bars": 460,
+   "pred_bars": 456,
+   "count_error_pct": -0.8695652173913043,
+   "objects_with_right_bar_count": 0.9717514124293786
+  },
+  {
+   "model": "RandomForest | geometry+colour+HOG",
+   "accuracy": 0.943502824858757,
+   "macro_f1": 0.3165253297860548,
+   "weighted_f1": 0.9201986795405824,
+   "macro_f1_main": 0.6330506595721096,
+   "stuck_recall": 0.0,
+   "stuck_precision": 0.0,
+   "true_bars": 460,
+   "pred_bars": 459,
+   "count_error_pct": -0.21739130434782608,
+   "objects_with_right_bar_count": 0.9717514124293786
+  },
+  {
+   "model": "LogReg | CNN (EfficientNet-B0)",
+   "accuracy": 0.9576271186440678,
+   "macro_f1": 0.4658858166922683,
+   "weighted_f1": 0.9493792687477761,
+   "macro_f1_main": 0.8365335381464414,
+   "stuck_recall": 0.4,
+   "stuck_precision": 1.0,
+   "true_bars": 460,
+   "pred_bars": 461,
+   "count_error_pct": 0.21739130434782608,
+   "objects_with_right_bar_count": 0.9689265536723164
+  },
+  {
+   "model": "LogReg | CNN + geometry",
+   "accuracy": 0.9576271186440678,
+   "macro_f1": 0.4658858166922683,
+   "weighted_f1": 0.9493792687477761,
+   "macro_f1_main": 0.8365335381464414,
+   "stuck_recall": 0.4,
+   "stuck_precision": 1.0,
+   "true_bars": 460,
+   "pred_bars": 461,
+   "count_error_pct": 0.21739130434782608,
+   "objects_with_right_bar_count": 0.9689265536723164
+  }
+ ],
+ "stuck_vs_separate": {
+  "Rule-based (OpenCV flags)": {
+   "n_long": 99,
+   "n_stuck": 10,
+   "stuck_recall": 0.0,
+   "stuck_precision": null
+  },
+  "HistGradBoost | geometry": {
+   "n_long": 99,
+   "n_stuck": 10,
+   "stuck_recall": 0.7,
+   "stuck_precision": 1.0
+  }
+ }
+}

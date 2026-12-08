@@ -1,0 +1,80 @@
+{
+ "name": "takeoff_belt",
+ "note": "Unwrapped bars on the curved silver belt by take-off, moving toward the camera.",
+ "roi": [
+  [
+   620,
+   320
+  ],
+  [
+   1360,
+   250
+  ],
+  [
+   1830,
+   1080
+  ],
+  [
+   560,
+   1080
+  ]
+ ],
+ "count_line": [
+  [
+   560,
+   700
+  ],
+  [
+   1720,
+   700
+  ]
+ ],
+ "process_scale": 0.5,
+ "min_area_px": 20000,
+ "segment": {
+  "include": [
+   {
+    "name": "cookie",
+    "h": [
+     8,
+     25
+    ],
+    "s": [
+     90,
+     255
+    ],
+    "v": [
+     110,
+     255
+    ]
+   }
+  ],
+  "close_px": 25,
+  "open_px": 7,
+  "blur_px": 5,
+  "fill_holes": true,
+  "occluder": [
+   {
+    "name": "blue_glove",
+    "h": [
+     95,
+     118
+    ],
+    "s": [
+     90,
+     255
+    ],
+    "v": [
+     60,
+     255
+    ]
+   }
+  ]
+ },
+ "flags": {
+  "long_ratio": 1.45,
+  "short_ratio": 0.75,
+  "angle_tol_deg": 18,
+  "solidity_drop": 0.06
+ }
+}
