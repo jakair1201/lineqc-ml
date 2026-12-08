@@ -1,5 +1,5 @@
 # AI Usage Summary: Line QC
-**James Irwin · CS 4320 Final Project · GitHub: https://github.com/USERNAME/lineqc-ml**
+**James Irwin · CS 4320 Final Project · GitHub: https://github.com/jakair1201/lineqc-ml**
 
 ## AI tools used
 - **Claude (Anthropic)**, in chat and in agent mode with access to my project folder. I used it for: the OpenCV counter (`lineqc/`), the browser labeling tool, the ML training/evaluation pipeline (`ml/`), the unit tests, the figures, and a first draft of the README and these documents.

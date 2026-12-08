@@ -1,5 +1,5 @@
 # Line QC: Detecting Stuck-Together Ice Cream Bars with Machine Learning
-**James Irwin · CS 4320 Final Project · GitHub: https://github.com/USERNAME/lineqc-ml**
+**James Irwin · CS 4320 Final Project · GitHub: https://github.com/jakair1201/lineqc-ml**
 
 ## Problem and motivation
 I'm a line lead at an ice cream sandwich plant. At the wrapper exit, bars leave at about 95 per minute, and sometimes the wrapper fails to cut between two bars, so two leave stuck in one wrap. Nobody records how often this happens. A rule-based OpenCV counter I built first counts bars accurately, but it only sees outlines. A stuck pair and two loose bars touching end to end look the same to it. Telling them apart is a supervised classification problem.
